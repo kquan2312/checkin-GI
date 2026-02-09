@@ -1,0 +1,29 @@
+name: Genshin Daily Check-in
+
+on:
+  schedule:
+    # 23:01 giờ Hà Nội = 16:01 UTC
+    - cron: "1 16 * * *"
+  workflow_dispatch: # cho phép bấm Run manually
+
+jobs:
+  checkin:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 📥 Checkout repo
+        uses: actions/checkout@v4
+
+      - name: 🟢 Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: 📦 Install deps
+        run: npm install
+
+      - name: 🎮 Run check-in
+        run: node index.js
+        env:
+          GI_COOKIE: ${{ secrets.GI_COOKIE }}
+          PORT: 2312
